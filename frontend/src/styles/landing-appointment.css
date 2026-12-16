@@ -1,0 +1,907 @@
+.appointment-section {
+  --appointment-forest: #382052;
+  --appointment-emerald: #602A91;
+  --appointment-sage: #7952A3;
+  --appointment-mint: #EDE4F7;
+  --appointment-ivory: #FCFAFF;
+  --appointment-cream: #F5F0FC;
+  --appointment-gold: #CDB7E8;
+  --appointment-glow: #CDB7E8;
+  --appointment-heading: #2D2041;
+  --appointment-body: #51475E;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(205, 183, 232, 0.36), transparent 45%),
+    radial-gradient(ellipse at 100% 0%, rgba(229, 216, 245, 0.34), transparent 35%),
+    linear-gradient(135deg, var(--appointment-ivory), var(--appointment-cream));
+}
+
+/* Organic background SVG waves and emerald corner accents */
+.appointment-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.appointment-corner-wave {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.appointment-corner-wave--bottom-left {
+  left: 0;
+  bottom: 0;
+  width: clamp(200px, 24vw, 370px);
+  height: auto;
+}
+
+.appointment-corner-wave--top-right {
+  right: 0;
+  top: 0;
+  width: clamp(160px, 19vw, 290px);
+  height: auto;
+}
+
+/* Main Grid Container */
+.appointment-inner {
+  position: relative;
+  z-index: 1;
+  max-width: min(1720px, 100%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  grid-template-rows: auto auto auto auto;
+  column-gap: clamp(24px, 3.6vw, 64px);
+  row-gap: clamp(18px, 2vw, 28px);
+  align-items: center;
+  padding: clamp(44px, 5vw, 82px) 5%;
+}
+
+.appointment-header-block {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  animation: apptFadeUp 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.appointment-visual {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(20px, 2.8vw, 44px) clamp(12px, 2vw, 34px);
+  perspective: 1400px;
+  isolation: isolate;
+}
+
+.appointment-benefits-block {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  animation: apptFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.appointment-workflow-block {
+  grid-column: 2;
+  grid-row: 3;
+  min-width: 0;
+  animation: apptFadeUp 580ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.appointment-cta-wrap {
+  grid-column: 2;
+  grid-row: 4;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+  animation: apptFadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+/* Layer 1 & 2: Organic Clinic Interior Backdrop Mask behind the Phone */
+.appointment-clinic-backdrop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Orbital Mint-Aqua 3D Ribbons (Layer 3 Rear & Layer 5 Front) */
+.appointment-ribbon-svg {
+  position: absolute;
+  inset: -4% -6%;
+  width: 112%;
+  height: 108%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.appointment-ribbon-svg--rear {
+  z-index: 2;
+}
+
+.appointment-ribbon-svg--front {
+  z-index: 4;
+}
+
+.appointment-light-ribbon {
+  fill: none;
+  stroke: #EDE4F7;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  filter:
+    drop-shadow(0 0 6px #CDB7E8)
+    drop-shadow(0 0 16px rgba(161, 122, 205, 0.65));
+}
+
+.appointment-light-ribbon--core {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+/* 3D Titanium Smartphone Stage (Layer 4) */
+.phone-stage-outer {
+  position: relative;
+  z-index: 3;
+  transform-style: preserve-3d;
+  padding-right: clamp(22px, 4vw, 56px);
+  padding-bottom: clamp(16px, 2vw, 28px);
+}
+
+.phone-stage {
+  position: relative;
+  width: clamp(185px, 19.5vw, 315px);
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(5deg + var(--tilt-x, 0deg)))
+    rotateY(calc(-12deg + var(--tilt-y, 0deg)))
+    rotateZ(-8.5deg);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: apptPhoneEnter 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.phone-shadow {
+  position: absolute;
+  left: 10%;
+  right: 8%;
+  bottom: -24px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(56, 32, 82, 0.32) 0%, transparent 72%);
+  filter: blur(8px);
+  transform: rotateZ(8.5deg);
+  pointer-events: none;
+}
+
+/* Side titanium buttons */
+.phone-btn {
+  position: absolute;
+  background: linear-gradient(180deg, #626761, #272b26);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.phone-btn--vol-up {
+  left: -3px;
+  top: 23%;
+  width: 3px;
+  height: 28px;
+}
+
+.phone-btn--vol-down {
+  left: -3px;
+  top: 32%;
+  width: 3px;
+  height: 28px;
+}
+
+.phone-btn--power {
+  right: -3px;
+  top: 27%;
+  width: 3px;
+  height: 40px;
+}
+
+.phone-frame {
+  position: relative;
+  aspect-ratio: 0.49;
+  padding: 7px;
+  border-radius: 40px;
+  background: linear-gradient(
+    135deg,
+    #777a75,
+    #111510 20%,
+    #353a35 55%,
+    #080b09 80%,
+    #777a75
+  );
+  box-shadow:
+    5px 7px 0 #252a26,
+    12px 18px 25px rgba(0, 0, 0, 0.22),
+    25px 35px 60px rgba(56, 32, 82, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.phone-bezel {
+  position: relative;
+  height: 100%;
+  padding: 4px;
+  border-radius: 34px;
+  background: #0a0d0a;
+}
+
+.phone-screen {
+  position: relative;
+  height: 100%;
+  border-radius: 30px;
+  background: #FCFAFF;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 14px;
+  color: var(--appointment-heading);
+}
+
+/* Subtle glass diagonal glare over screen */
+.phone-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    128deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 36%,
+    transparent 52%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.phone-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: #2D2041;
+  padding: 0 4px;
+  margin-bottom: 6px;
+}
+
+.phone-dynamic-island {
+  width: 52px;
+  height: 13px;
+  border-radius: 999px;
+  background: #0a0d0a;
+  margin: 0 auto;
+}
+
+.phone-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 2px 10px;
+}
+
+.phone-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.phone-brand-mark {
+  width: 18px;
+  height: 18px;
+  color: var(--appointment-emerald);
+  flex-shrink: 0;
+}
+
+.phone-brand-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--appointment-forest);
+}
+
+.phone-brand-sub {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--appointment-sage);
+}
+
+.phone-consult-card {
+  border-radius: 18px;
+  padding: 13px 12px;
+  background: linear-gradient(155deg, #7952A3, #382052);
+  color: #ffffff;
+  box-shadow: 0 10px 20px -8px rgba(56, 32, 82, 0.45);
+}
+
+.phone-consult-card h4 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 6px 0 4px;
+  color: #ffffff;
+}
+
+.phone-consult-card p {
+  font-size: 9px;
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0 0 10px;
+}
+
+.phone-consult-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--appointment-forest);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.phone-nav-rows {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phone-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #DCCDEB;
+  color: #2D2041;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  transition: background 160ms ease;
+}
+
+.phone-nav-row:hover {
+  background: #F5F0FC;
+}
+
+.phone-nav-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Layer 6: Floating 3D Token Card */
+.floating-token-card {
+  position: absolute;
+  top: 30%;
+  right: 0;
+  z-index: 5;
+  width: clamp(134px, 12.8vw, 212px);
+  padding: clamp(12px, 1.35vw, 20px);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff, #F5F0FC);
+  border: 1px solid #E5DDED;
+  box-shadow:
+    0 20px 35px rgba(56, 32, 82, 0.16),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  transform: translateZ(100px) rotateZ(-6deg);
+  animation: apptCardFloat 620ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.token-rays-svg {
+  position: absolute;
+  top: -22px;
+  right: -12px;
+  width: 44px;
+  height: 36px;
+  pointer-events: none;
+}
+
+.floating-token-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--appointment-emerald);
+}
+
+.token-number {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(26px, 2.7vw, 42px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #2D2041;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.token-est-pill {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #EDE4F7;
+  color: #602A91;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.token-est-time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(11.5px, 1vw, 15px);
+  font-weight: 700;
+  color: #2D2041;
+  font-variant-numeric: tabular-nums;
+}
+
+.token-sample-note {
+  margin-top: 4px;
+  font-size: 8.5px;
+  color: #80738E;
+}
+
+/* Layer 7: Floating Now Serving Card */
+.now-serving-card {
+  position: absolute;
+  right: 3%;
+  bottom: 7%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(10px, 1.1vw, 15px) clamp(14px, 1.5vw, 22px);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7952A3, #382052);
+  color: #ffffff;
+  border: 1px solid rgba(205, 183, 232, 0.35);
+  box-shadow:
+    0 15px 30px rgba(56, 32, 82, 0.24),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  transform: translateZ(120px) rotateZ(-5deg);
+  animation: apptServingFloat 660ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
+.now-serving-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.now-serving-token {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.now-serving-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #8ff79b;
+  box-shadow: 0 0 8px #8ff79b;
+  flex-shrink: 0;
+}
+
+/* Right Column Typography & Benefits */
+.appointment-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--appointment-mint);
+  color: #602A91;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.appointment-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(30px, 3.6vw, 62px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--appointment-heading);
+  margin: 14px 0 0;
+}
+
+.appointment-heading em {
+  color: #7952A3;
+  font-style: italic;
+}
+
+.appointment-description {
+  margin: 14px 0 0;
+  max-width: 600px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(13px, 1.02vw, 16.5px);
+  line-height: 1.6;
+  color: var(--appointment-body);
+}
+
+/* Four Appointment Benefits Row */
+.appointment-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.appointment-benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 4px 10px;
+}
+
+.appointment-benefit:not(:last-child) {
+  border-right: 1px solid rgba(96, 42, 145, 0.14);
+}
+
+.appointment-benefit svg {
+  width: clamp(22px, 2vw, 28px);
+  height: clamp(22px, 2vw, 28px);
+  color: #7952A3;
+  stroke-width: 1.65;
+  flex-shrink: 0;
+}
+
+.appointment-benefit span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(11px, 0.9vw, 13.5px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #2D2041;
+}
+
+/* How It Works Divider Pill */
+.how-it-works-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+
+.how-it-works-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #E5DDED, transparent);
+}
+
+.how-it-works-pill {
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #602A91;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Four-Step Workflow Sequence */
+.appointment-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.3vw, 22px);
+}
+
+.appointment-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  min-width: 0;
+  padding: clamp(14px, 1.4vw, 22px) 10px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff, #F5F0FC);
+  border: 1px solid #DCCDEB;
+  box-shadow:
+    0 10px 25px rgba(56, 32, 82, 0.07),
+    0 3px 6px rgba(56, 32, 82, 0.04);
+}
+
+.appointment-step-icon-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+
+.appointment-step-icon {
+  width: clamp(26px, 2.6vw, 38px);
+  height: auto;
+  color: #7952A3;
+  stroke-width: 1.7;
+}
+
+.appointment-step-confirm-dot {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #27a461;
+  border: 2px solid #ffffff;
+}
+
+.appointment-step h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(12px, 0.98vw, 14.5px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--appointment-heading);
+  margin: 0;
+}
+
+.appointment-step p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  margin: 5px 0 0;
+  font-size: clamp(10.5px, 0.84vw, 12.5px);
+  line-height: 1.45;
+  color: var(--appointment-body);
+}
+
+/* Circular Arrow Connector Between Steps (Desktop) */
+.appointment-step-arrow {
+  position: absolute;
+  right: calc(-1 * clamp(10px, 1.3vw, 22px) / 2 - 11px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #602A91;
+  color: #ffffff;
+  border: 2px solid #FCFAFF;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 3px 8px rgba(56, 32, 82, 0.25);
+}
+
+/* Primary CTA */
+.appointment-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7952A3, #382052);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(56, 32, 82, 0.18);
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.appointment-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 26px rgba(56, 32, 82, 0.24);
+}
+
+@keyframes apptFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apptPhoneEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotateX(2deg) rotateY(-6deg) rotateZ(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform:
+      rotateX(calc(5deg + var(--tilt-x, 0deg)))
+      rotateY(calc(-12deg + var(--tilt-y, 0deg)))
+      rotateZ(-8.5deg);
+  }
+}
+
+@keyframes apptCardFloat {
+  from {
+    opacity: 0;
+    transform: translateZ(40px) translateY(14px) rotateZ(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(100px) rotateZ(-6deg);
+  }
+}
+
+@keyframes apptServingFloat {
+  from {
+    opacity: 0;
+    transform: translateZ(40px) translateY(16px) rotateZ(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(120px) rotateZ(-5deg);
+  }
+}
+
+/* Tablet & Compact Viewports (<= 1023px): Heading -> Smartphone -> Benefits -> How It Works -> 2x2 Workflow -> CTA */
+@media (max-width: 1023px) {
+  .appointment-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: 24px;
+    padding: 44px 5% 56px;
+  }
+
+  .appointment-header-block,
+  .appointment-visual,
+  .appointment-benefits-block,
+  .appointment-workflow-block,
+  .appointment-cta-wrap {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .appointment-visual {
+    max-width: 480px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .phone-stage {
+    width: clamp(195px, 44vw, 275px);
+  }
+
+  .appointment-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .appointment-step-arrow {
+    display: none;
+  }
+}
+
+/* Mobile & Folded Devices (< 640px) */
+@media (max-width: 639px) {
+  .appointment-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+
+  .appointment-benefit:not(:last-child) {
+    border-right: none;
+  }
+
+  .appointment-benefit:nth-child(odd) {
+    border-right: 1px solid rgba(96, 42, 145, 0.14);
+  }
+}
+
+@media (max-width: 479px) {
+  .appointment-inner {
+    padding: 36px 16px 48px;
+  }
+
+  .phone-stage-outer {
+    padding-right: 26px;
+    padding-bottom: 18px;
+  }
+
+  .phone-stage {
+    width: clamp(172px, 52vw, 220px);
+  }
+
+  .floating-token-card {
+    top: 26%;
+    width: clamp(122px, 36vw, 152px);
+    padding: 11px 12px;
+  }
+
+  .now-serving-card {
+    right: 2%;
+    bottom: 4%;
+    padding: 9px 13px;
+  }
+
+  .appointment-steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .appointment-cta {
+    width: 100%;
+    padding: 12px 18px;
+  }
+}
+
+@media (max-width: 359px) {
+  .appointment-inner {
+    padding: 32px 12px 42px;
+  }
+
+  .appointment-heading {
+    font-size: clamp(26px, 8.6vw, 32px);
+  }
+
+  .phone-stage {
+    width: 158px;
+  }
+
+  .floating-token-card {
+    width: 114px;
+    padding: 9px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appointment-header-block,
+  .appointment-benefits-block,
+  .appointment-workflow-block,
+  .appointment-cta-wrap,
+  .phone-stage,
+  .floating-token-card,
+  .now-serving-card {
+    animation: none;
+    transition: none;
+  }
+
+  .appointment-cta {
+    transition: none;
+  }
+}

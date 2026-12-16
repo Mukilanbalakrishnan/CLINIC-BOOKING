@@ -1,0 +1,428 @@
+.dermcare-footer {
+  --footer-deep: #281D3B;
+  --footer-forest: #382052;
+  --footer-emerald: #602A91;
+  --footer-sage: #8E35B5;
+  --footer-mint: #CDB7E8;
+  --footer-ivory: #FFFFFF;
+  --footer-gold: #CDB7E8;
+  --footer-gold-light: #EDE4F7;
+  --footer-text: #EDE4F7;
+  --footer-divider: rgba(205, 183, 232, 0.22);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  color: #FFFFFF;
+  background:
+    radial-gradient(ellipse at 25% 0%, rgba(161, 122, 205, 0.24), transparent 36%),
+    radial-gradient(ellipse at 75% 100%, rgba(121, 82, 163, 0.2), transparent 40%),
+    linear-gradient(115deg, #602A91 0%, #382052 48%, #281D3B 100%);
+}
+
+/* Top & Bottom Multi-Layered Organic SVG Waves */
+.footer-top-waves {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: clamp(64px, 7.2vw, 110px);
+  display: block;
+  margin-top: -1px;
+  pointer-events: none;
+}
+
+.footer-bottom-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 44px;
+  width: 100%;
+  height: clamp(78px, 8.5vw, 136px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.footer-gold-wave {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  filter:
+    drop-shadow(0 0 4px rgba(205, 183, 232, 0.55))
+    drop-shadow(0 0 10px rgba(161, 122, 205, 0.35));
+}
+
+/* Bottom-Right Skincare Composition (Jar + Basalt Stones) */
+.footer-skincare-decoration {
+  position: absolute;
+  right: max(12px, 1.5%);
+  bottom: 48px;
+  width: clamp(115px, 13.5vw, 235px);
+  height: auto;
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.34));
+}
+
+/* Main Five-Column Desktop Container */
+.footer-main {
+  position: relative;
+  z-index: 5;
+  width: min(90%, 1800px);
+  margin-inline: auto;
+  padding: clamp(22px, 2.8vw, 44px) 0 clamp(68px, 7.5vw, 112px);
+  display: grid;
+  grid-template-columns: 1.65fr 0.95fr 1.25fr 1.8fr 1.45fr;
+  align-items: start;
+  gap: clamp(20px, 2vw, 38px);
+}
+
+.footer-col {
+  min-width: 0;
+  animation: footerFadeUp 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.footer-col--divided {
+  border-left: 1px solid var(--footer-divider);
+  padding-left: clamp(18px, 1.8vw, 30px);
+}
+
+/* Column 1: Illuminated Brand & Socials */
+.footer-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand-emblem {
+  width: clamp(38px, 3vw, 48px);
+  height: clamp(38px, 3vw, 48px);
+  color: #CDB7E8;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 12px rgba(205, 183, 232, 0.5));
+}
+
+.footer-brand-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(26px, 2.1vw, 34px);
+  font-weight: 600;
+  line-height: 0.95;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.footer-brand-subtitle {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(252, 250, 255, 0.85);
+  margin-top: 3px;
+}
+
+.footer-brand-copy {
+  margin: 16px 0 0;
+  max-width: 280px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(12.5px, 0.9vw, 14.5px);
+  line-height: 1.62;
+  color: var(--footer-text);
+}
+
+.footer-socials {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(205, 183, 232, 0.38);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+.footer-social-btn:hover {
+  transform: translateY(-2px);
+  border-color: #CDB7E8;
+  background: rgba(205, 183, 232, 0.14);
+  box-shadow: 0 0 14px rgba(205, 183, 232, 0.3);
+}
+
+/* Column Headings & Links */
+.footer-column-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(21px, 1.55vw, 28px);
+  font-weight: 600;
+  color: var(--footer-ivory);
+  position: relative;
+  padding-bottom: 12px;
+  margin: 0 0 18px;
+}
+
+.footer-column-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  height: 2px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7952A3, #CDB7E8, #8E35B5);
+}
+
+.footer-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--footer-text);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(13px, 0.92vw, 15.5px);
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.footer-link:hover {
+  color: #CDB7E8;
+  transform: translateX(3px);
+}
+
+/* Contact Us List */
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: var(--footer-text);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(12.5px, 0.9vw, 15px);
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 200ms ease;
+  overflow-wrap: anywhere;
+}
+
+.footer-contact-item:hover {
+  color: #CDB7E8;
+}
+
+.footer-contact-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--footer-mint);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Clinic Hours & Mint CTA */
+.footer-hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-hours-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-hours-day {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--footer-ivory);
+}
+
+.footer-hours-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  color: var(--footer-text);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-appointment-button {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FCFAFF, #EDE4F7);
+  color: #382052;
+  border: 1px solid #CDB7E8;
+  box-shadow:
+    0 6px 20px rgba(205, 183, 232, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.footer-appointment-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(205, 183, 232, 0.32);
+}
+
+/* Bottom Legal Bar */
+.footer-legal-bar {
+  position: relative;
+  z-index: 7;
+  background: rgba(40, 29, 59, 0.94);
+  border-top: 1px solid rgba(205, 183, 232, 0.34);
+}
+
+.footer-legal-inner {
+  width: min(90%, 1800px);
+  margin-inline: auto;
+  padding: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #EDE4F7;
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.footer-legal-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #EDE4F7;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.footer-legal-btn:hover {
+  color: #CDB7E8;
+}
+
+.footer-legal-sep {
+  color: rgba(205, 183, 232, 0.4);
+}
+
+@keyframes footerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet & Compact Laptops (768px - 1160px) */
+@media (max-width: 1160px) {
+  .footer-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+
+  .footer-col--brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-col--divided {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .footer-skincare-decoration {
+    width: 135px;
+    opacity: 0.9;
+  }
+}
+
+/* Mobile & Folded Devices (< 768px) */
+@media (max-width: 767px) {
+  .footer-main {
+    width: calc(100% - 32px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+    padding: 20px 0 84px;
+  }
+
+  .footer-col--brand,
+  .footer-col--contact,
+  .footer-col--hours {
+    grid-column: 1 / -1;
+  }
+
+  .footer-appointment-button {
+    width: 100%;
+  }
+
+  .footer-skincare-decoration {
+    width: 112px;
+    bottom: 62px;
+    right: 8px;
+  }
+
+  .footer-legal-inner {
+    width: calc(100% - 32px);
+    justify-content: center;
+    text-align: center;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Ultra-narrow folded displays (280px - 379px) */
+@media (max-width: 379px) {
+  .footer-main {
+    width: calc(100% - 24px);
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-skincare-decoration {
+    width: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-col,
+  .footer-social-btn,
+  .footer-link,
+  .footer-contact-item,
+  .footer-appointment-button {
+    animation: none;
+    transition: none;
+  }
+}

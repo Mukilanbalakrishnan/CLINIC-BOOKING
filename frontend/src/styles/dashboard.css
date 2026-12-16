@@ -1,0 +1,406 @@
+/* ==========================================================================
+   DermCare Clinical — Unified Authenticated Dashboard Design System (Lavender-Purple)
+   Scoped strictly to `.dashboard-shell` so public landing teal styles stay untouched.
+   ========================================================================== */
+
+.dashboard-shell {
+  --dashboard-sidebar: #302344;
+  --dashboard-sidebar-light: #493461;
+  --dashboard-primary: #7952A3;
+  --dashboard-primary-dark: #58377C;
+  --dashboard-accent: #A17ACD;
+  --dashboard-lavender: #CDB7E8;
+  --dashboard-mint: #DDF3EA;
+  --dashboard-background: #F5F1FA;
+  --dashboard-surface: #FFFFFF;
+  --dashboard-surface-soft: #EDE4F7;
+  --dashboard-heading: #292333;
+  --dashboard-text: #51475E;
+  --dashboard-muted: #71677D;
+  --dashboard-border: #E5DDED;
+  --dashboard-success: #279D83;
+  --dashboard-warning: #D99A42;
+  --dashboard-danger: #D95365;
+
+  --dashboard-gradient: linear-gradient(145deg, #493461, #302344);
+  --dashboard-active-gradient: linear-gradient(135deg, #7952A3, #A17ACD);
+  --dashboard-card-gradient: linear-gradient(145deg, #FFFFFF, #F8F4FC);
+  --dashboard-shadow: 0 8px 24px rgba(73, 52, 97, 0.07);
+
+  min-height: 100dvh;
+  background-color: var(--dashboard-background);
+  background-image:
+    radial-gradient(ellipse at 18% 0%, rgba(205, 183, 232, 0.24) 0%, transparent 45%),
+    radial-gradient(ellipse at 94% 92%, rgba(221, 243, 234, 0.35) 0%, transparent 42%);
+  color: var(--dashboard-heading);
+  display: flex;
+  position: relative;
+}
+
+.dashboard-shell :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--dashboard-primary);
+  outline-offset: 2px;
+}
+
+/* Shared Sidebar */
+.dashboard-sidebar {
+  width: clamp(228px, 16.5vw, 276px);
+  background: linear-gradient(160deg, #493461, #302344 65%, #281D3B);
+  color: #FFFFFF;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-top-right-radius: 28px;
+  border-bottom-right-radius: 28px;
+  box-shadow: 8px 0 30px -12px rgba(48, 35, 68, 0.34);
+  overflow: hidden;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 30;
+}
+
+.dashboard-sidebar--collapsed {
+  width: 82px;
+}
+
+.dashboard-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  min-height: 42px;
+  font-size: 13px;
+  line-height: 1.3;
+  border-radius: 14px;
+  color: rgba(237, 228, 247, 0.82);
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-nav-item:hover {
+  background: rgba(205, 183, 232, 0.14);
+  color: #FFFFFF;
+}
+
+.dashboard-nav-active {
+  background: linear-gradient(135deg, #7952A3, #A17ACD);
+  border-radius: 14px;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 5px 18px rgba(161, 122, 205, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.dashboard-nav-active:hover {
+  background: linear-gradient(135deg, #7952A3, #A17ACD);
+}
+
+.dashboard-sidebar-botanical {
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  right: -10px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+/* Sticky Clean Top Header */
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(245, 241, 250, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--dashboard-border);
+}
+
+/* Floating Soft-3D Card */
+.dashboard-card {
+  position: relative;
+  min-width: 0;
+  padding: clamp(16px, 1.4vw, 24px);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #FFFFFF, #F9F6FC);
+  border: 1px solid rgba(229, 221, 237, 0.85);
+  box-shadow:
+    0 8px 24px rgba(73, 52, 97, 0.06),
+    0 2px 5px rgba(73, 52, 97, 0.025);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dashboard-card--interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(161, 122, 205, 0.55);
+  box-shadow:
+    0 14px 30px rgba(73, 52, 97, 0.1),
+    0 3px 8px rgba(73, 52, 97, 0.035);
+}
+
+.dashboard-stat-card {
+  position: relative;
+  min-width: 0;
+  padding: clamp(14px, 1.3vw, 20px);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #FFFFFF, #F8F4FC);
+  border: 1px solid rgba(229, 221, 237, 0.85);
+  box-shadow:
+    0 8px 24px rgba(73, 52, 97, 0.06),
+    0 2px 5px rgba(73, 52, 97, 0.025);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(161, 122, 205, 0.55);
+  box-shadow: 0 12px 26px rgba(73, 52, 97, 0.09);
+}
+
+.dashboard-icon-pill {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--dashboard-surface-soft);
+  border: 1px solid rgba(161, 122, 205, 0.25);
+  color: var(--dashboard-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Photographic Welcome Banner */
+.dashboard-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #493461 0%, #6A4692 48%, #9B75C7 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(205, 183, 232, 0.45);
+  box-shadow: 0 16px 36px -14px rgba(48, 35, 68, 0.38);
+  min-height: clamp(168px, 18vw, 230px);
+}
+
+.dashboard-banner-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+  opacity: 0.48;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+
+.dashboard-banner-mask {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(95deg, rgba(48, 35, 68, 0.94) 0%, rgba(73, 52, 97, 0.88) 46%, rgba(121, 82, 163, 0.48) 76%, rgba(161, 122, 205, 0.24) 100%),
+    radial-gradient(ellipse at 85% 25%, rgba(237, 228, 247, 0.22), transparent 55%);
+  pointer-events: none;
+}
+
+/* Unified Buttons & Inputs inside Dashboard Shell */
+.dashboard-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  min-height: 40px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7952A3, #58377C);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(205, 183, 232, 0.3);
+  box-shadow: 0 6px 16px rgba(88, 55, 124, 0.22);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+.dashboard-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 22px rgba(88, 55, 124, 0.28);
+}
+
+.dashboard-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dashboard-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  min-height: 40px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: var(--dashboard-primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--dashboard-border);
+  box-shadow: 0 2px 8px rgba(73, 52, 97, 0.05);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.dashboard-btn-secondary:hover:not(:disabled) {
+  background: var(--dashboard-surface-soft);
+  border-color: var(--dashboard-lavender);
+}
+
+.dashboard-input {
+  width: 100%;
+  padding: 9px 12px;
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--dashboard-heading);
+  background: #FFFFFF;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.dashboard-input:focus {
+  outline: none;
+  border-color: var(--dashboard-primary);
+  box-shadow: 0 0 0 3px rgba(121, 82, 163, 0.14);
+}
+
+/* Table Theme inside Dashboard Shell */
+.dashboard-shell table thead th {
+  background-color: #F6F1FB;
+  color: #51475E;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid #E5DDED;
+}
+
+.dashboard-shell table tbody tr {
+  border-bottom: 1px solid #F1ECF7;
+  transition: background-color 120ms ease;
+}
+
+.dashboard-shell table tbody tr:hover {
+  background-color: #FAF7FE;
+}
+
+.dashboard-shell input:not([type="checkbox"]):not([type="radio"]),
+.dashboard-shell select,
+.dashboard-shell textarea {
+  border-color: #DED3EB;
+  border-radius: 12px;
+}
+
+.dashboard-shell input:not([type="checkbox"]):not([type="radio"]):focus,
+.dashboard-shell select:focus,
+.dashboard-shell textarea:focus {
+  border-color: #7952A3;
+  box-shadow: 0 0 0 3px rgba(121, 82, 163, 0.12);
+}
+
+.dashboard-shell ::-webkit-scrollbar-track {
+  background: #EFE9F7;
+}
+
+.dashboard-shell ::-webkit-scrollbar-thumb {
+  background: #C6B1DF;
+}
+
+.dashboard-shell ::-webkit-scrollbar-thumb:hover {
+  background: #9B78C4;
+}
+
+/* Entrance animations */
+@keyframes dashboardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-fade-up {
+  animation: dashboardFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (max-width: 359px) {
+  .dashboard-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .dashboard-banner {
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-sidebar,
+  .dashboard-card,
+  .dashboard-stat-card,
+  .dashboard-nav-item,
+  .dashboard-btn-primary,
+  .dashboard-btn-secondary,
+  .dashboard-fade-up {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Unified Accent Harmonization for internal ERP pages inside .dashboard-shell */
+.dashboard-shell .bg-teal-700,
+.dashboard-shell .bg-teal-600,
+.dashboard-shell .bg-\[\#1F838E\],
+.dashboard-shell .bg-\[\#0B524C\] {
+  background-color: var(--dashboard-primary) !important;
+  border-color: var(--dashboard-primary) !important;
+}
+
+.dashboard-shell .hover\:bg-teal-800:hover,
+.dashboard-shell .hover\:bg-\[\#186A73\]:hover,
+.dashboard-shell .hover\:bg-\[\#083F3A\]:hover {
+  background-color: var(--dashboard-primary-dark) !important;
+}
+
+.dashboard-shell .text-teal-700,
+.dashboard-shell .text-teal-800,
+.dashboard-shell .text-teal-900,
+.dashboard-shell .text-\[\#1F838E\],
+.dashboard-shell .text-\[\#0B524C\],
+.dashboard-shell .text-\[\#175F68\],
+.dashboard-shell .text-\[\#143D44\] {
+  color: var(--dashboard-primary-dark) !important;
+}
+
+.dashboard-shell .bg-teal-50,
+.dashboard-shell .bg-\[\#E5F4F6\],
+.dashboard-shell .bg-\[\#F4FAFB\],
+.dashboard-shell .bg-\[\#F7FBFC\] {
+  background-color: var(--dashboard-surface-soft) !important;
+}
+
+.dashboard-shell .border-teal-200,
+.dashboard-shell .border-\[\#DCE9ED\],
+.dashboard-shell .border-\[\#D7E8ED\] {
+  border-color: var(--dashboard-border) !important;
+}

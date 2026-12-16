@@ -1,0 +1,531 @@
+.clinic-contact-section {
+  --contact-forest: #382052;
+  --contact-emerald: #602A91;
+  --contact-sage: #8E35B5;
+  --contact-mint: #EDE4F7;
+  --contact-ivory: #FCFAFF;
+  --contact-cream: #F5F0FC;
+  --contact-gold: #CDB7E8;
+  --contact-heading: #2D2041;
+  --contact-body: #51475E;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 10%, rgba(205, 183, 232, 0.28), transparent 42%),
+    radial-gradient(ellipse at 0% 100%, rgba(229, 216, 245, 0.34), transparent 45%),
+    linear-gradient(135deg, var(--contact-ivory), var(--contact-cream));
+}
+
+/* Layer 5: Three-layer overlapping bottom organic green waves */
+.contact-bottom-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(110px, 14vw, 200px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Two-Column 50/50 Container */
+.clinic-contact-inner {
+  position: relative;
+  z-index: 3;
+  max-width: min(1720px, 100%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 50fr) minmax(0, 50fr);
+  align-items: center;
+  gap: clamp(28px, 3.8vw, 68px);
+  padding: clamp(46px, 5vw, 84px) 5% clamp(68px, 7.5vw, 120px);
+}
+
+/* Left Column: Contact Info & Working Hours */
+.clinic-contact-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: contactFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--contact-mint);
+  color: var(--contact-emerald);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.clinic-contact-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(32px, 3.8vw, 66px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--contact-heading);
+  margin: 16px 0 0;
+}
+
+.clinic-contact-heading em {
+  color: #7952A3;
+  font-style: italic;
+}
+
+.contact-heading-underline {
+  display: block;
+  width: clamp(190px, 19vw, 310px);
+  height: 12px;
+  margin-top: 5px;
+  color: #7952A3;
+  opacity: 0.88;
+}
+
+.clinic-contact-description {
+  margin: 16px 0 0;
+  max-width: 520px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(13.5px, 1.05vw, 17px);
+  line-height: 1.62;
+  color: var(--contact-body);
+}
+
+/* Two-Column Contact Details & Clinic Hours */
+.contact-details-grid {
+  width: 100%;
+  margin-top: clamp(24px, 2.8vw, 38px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 34px);
+  align-items: start;
+}
+
+.contact-methods-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  transition: transform 180ms ease;
+}
+
+.contact-method:hover {
+  transform: translateX(2px);
+}
+
+.contact-method-icon {
+  width: clamp(38px, 3.2vw, 50px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #7952A3, #382052);
+  color: #ffffff;
+  box-shadow: 0 5px 12px rgba(56, 32, 82, 0.14);
+}
+
+.contact-method-text {
+  min-width: 0;
+}
+
+.contact-method-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--contact-heading);
+}
+
+.contact-method-value {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(12.5px, 0.95vw, 14.5px);
+  font-weight: 500;
+  color: var(--contact-body);
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+
+/* Right Half: Working Hours with Thin Vertical Sage Divider */
+.contact-hours-column {
+  min-width: 0;
+  border-left: 1px solid #E5DDED;
+  padding-left: clamp(16px, 2vw, 28px);
+}
+
+.contact-hours-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--contact-heading);
+}
+
+.contact-hours-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.contact-hours-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-hours-day {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--contact-emerald);
+}
+
+.contact-hours-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--contact-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-appointment-button {
+  margin-top: clamp(26px, 3vw, 38px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 15px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7952A3, #382052);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(205, 183, 232, 0.55);
+  box-shadow:
+    0 8px 24px rgba(56, 32, 82, 0.2),
+    0 5px 14px rgba(205, 183, 232, 0.24);
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.contact-appointment-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px rgba(56, 32, 82, 0.26),
+    0 8px 18px rgba(205, 183, 232, 0.34);
+}
+
+/* Right 50%: Organic Masked Clinic Reception & Floating 3D Location Card */
+.clinic-contact-visual {
+  position: relative;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+  min-width: 0;
+  padding-bottom: clamp(46px, 5.5vw, 78px);
+  animation: contactVisualReveal 640ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.clinic-reception-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.06;
+  max-width: 680px;
+  margin-left: auto;
+}
+
+.clinic-reception-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.clinic-reception-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  clip-path: url(#clinic-contact-mask);
+  display: block;
+}
+
+.clinic-reception-outlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Perspective-aligned clinic logo integrated onto backlit reception wall */
+.clinic-wall-brand {
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  transform: translate(-50%, -50%) perspective(700px) rotateY(-4deg);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 6px rgba(252, 250, 255, 0.85));
+}
+
+.clinic-wall-brand-emblem {
+  width: clamp(24px, 2.4vw, 38px);
+  height: clamp(24px, 2.4vw, 38px);
+  color: #602A91;
+}
+
+.clinic-wall-brand-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(13px, 1.3vw, 21px);
+  font-weight: 600;
+  line-height: 0.95;
+  color: #2D2041;
+  margin-top: 2px;
+}
+
+.clinic-wall-brand-sub {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(10px, 1vw, 15px);
+  font-style: italic;
+  color: #7952A3;
+}
+
+/* Floating 3D Clinic Location Card */
+.clinic-location-card {
+  position: absolute;
+  right: 3%;
+  bottom: 0;
+  width: min(92%, 590px);
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+  padding: clamp(14px, 1.5vw, 22px);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #FFFFFF, #F5F0FC);
+  border: 1px solid #E5DDED;
+  box-shadow:
+    0 24px 45px rgba(56, 32, 82, 0.14),
+    0 6px 14px rgba(56, 32, 82, 0.06),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  transform: translateZ(70px);
+  z-index: 6;
+  animation: contactCardFloat 660ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.clinic-map-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.28;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #E5DDED;
+  background: #F5F0FC;
+}
+
+.clinic-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.clinic-location-info {
+  min-width: 0;
+}
+
+.clinic-location-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(13.5px, 1.05vw, 17px);
+  font-weight: 700;
+  color: var(--contact-heading);
+  margin: 0;
+}
+
+.clinic-location-address {
+  margin: 6px 0 12px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(11.5px, 0.9vw, 13.5px);
+  line-height: 1.5;
+  color: var(--contact-body);
+}
+
+.clinic-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--contact-emerald);
+  border: 1px solid rgba(96, 42, 145, 0.32);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.clinic-map-btn:hover {
+  background: var(--contact-mint);
+  border-color: var(--contact-emerald);
+  transform: translateY(-1px);
+}
+
+@keyframes contactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contactVisualReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes contactCardFloat {
+  from {
+    opacity: 0;
+    transform: translateZ(20px) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(70px) translateY(0);
+  }
+}
+
+/* Tablet & Compact Viewports (<= 1023px) */
+@media (max-width: 1023px) {
+  .clinic-contact-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 44px 5% 84px;
+  }
+
+  .clinic-contact-visual {
+    padding-bottom: 0;
+  }
+
+  .clinic-reception-stage {
+    margin-inline: auto;
+    max-width: 560px;
+  }
+}
+
+/* Mobile & Narrow Folded Devices (< 768px): Flow-stacked overlapping Location Card */
+@media (max-width: 767px) {
+  .clinic-contact-inner {
+    padding: 40px 18px 76px;
+    gap: 28px;
+  }
+
+  .contact-details-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .contact-hours-column {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid #DCCDEB;
+    padding-top: 18px;
+  }
+
+  .contact-appointment-button {
+    width: 100%;
+    padding: 14px 20px;
+  }
+
+  .clinic-reception-stage {
+    aspect-ratio: 1.15;
+  }
+
+  .clinic-location-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 12px);
+    margin: -42px auto 0;
+    transform: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .clinic-location-card {
+    grid-template-columns: 1fr;
+    margin-top: -28px;
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .clinic-map-preview {
+    aspect-ratio: 1.85;
+  }
+}
+
+@media (max-width: 359px) {
+  .clinic-contact-inner {
+    padding: 34px 12px 64px;
+  }
+
+  .clinic-contact-heading {
+    font-size: clamp(27px, 8.8vw, 34px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinic-contact-content,
+  .clinic-contact-visual,
+  .clinic-location-card {
+    animation: none;
+  }
+
+  .contact-method,
+  .contact-appointment-button,
+  .clinic-map-btn {
+    transition: none;
+  }
+}
